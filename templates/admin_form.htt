@@ -1,0 +1,72 @@
+<!--
+Dark/Light Switch Module - Admin Form Template
+-->
+
+<div class="admin-form">
+    <fieldset>
+        <legend>General Settings</legend>
+        
+        <div class="form-group">
+            <label for="enabled">
+                <input type="checkbox" id="enabled" name="enabled" value="1" {ENABLED_CHECKED}>
+                Enable Theme Switcher
+            </label>
+            <p class="help-text">Show the theme switcher button on the frontend</p>
+        </div>
+        
+        <div class="form-group">
+            <label for="default_theme">Default Theme</label>
+            <select id="default_theme" name="default_theme">
+                <option value="light" {LIGHT_SELECTED}>Light</option>
+                <option value="dark" {DARK_SELECTED}>Dark</option>
+                <option value="system" {SYSTEM_SELECTED}>System</option>
+            </select>
+            <p class="help-text">The default theme when no user preference is set</p>
+        </div>
+    </fieldset>
+    
+    <fieldset>
+        <legend>Button Appearance</legend>
+        
+        <div class="form-group">
+            <label for="button_position">Button Position</label>
+            <select id="button_position" name="button_position">
+                <option value="top-left" {TOP_LEFT_SELECTED}>Top Left</option>
+                <option value="top-right" {TOP_RIGHT_SELECTED}>Top Right</option>
+                <option value="bottom-left" {BOTTOM_LEFT_SELECTED}>Bottom Left</option>
+                <option value="bottom-right" {BOTTOM_RIGHT_SELECTED}>Bottom Right</option>
+            </select>
+            <p class="help-text">Position of the theme switcher button</p>
+        </div>
+        
+        <div class="form-group">
+            <label for="button_size">Button Size</label>
+            <select id="button_size" name="button_size">
+                <option value="small" {SMALL_SELECTED}>Small</option>
+                <option value="medium" {MEDIUM_SELECTED}>Medium</option>
+                <option value="large" {LARGE_SELECTED}>Large</option>
+            </select>
+            <p class="help-text">Size of the theme switcher button</p>
+        </div>
+        
+        <div class="form-group">
+            <label for="show_icon">
+                <input type="checkbox" id="show_icon" name="show_icon" value="1" {ICON_CHECKED}>
+                Show Icon
+            </label>
+            <p class="help-text">Display icon in the theme switcher button</p>
+        </div>
+        
+        <div class="form-group">
+            <label for="show_text">
+                <input type="checkbox" id="show_text" name="show_text" value="1" {TEXT_CHECKED}>
+                Show Text
+            </label>
+            <p class="help-text">Display text in the theme switcher button</p>
+        </div>
+    </fieldset>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+    </div>
+</div>

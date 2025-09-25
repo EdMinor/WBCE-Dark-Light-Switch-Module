@@ -1,0 +1,260 @@
+/**
+ * Dark/Light Switch Module - CSS
+ * 
+ * @category        modules
+ * @package         dark_light
+ * @author          WBCE Developer
+ * @license         http://www.gnu.org/licenses/gpl.html
+ * @platform        WBCE CMS 1.4.x and higher
+ * @version         1.0.0
+ */
+
+/* CSS Custom Properties for Theme Switching */
+:root {
+    /* Light theme colors */
+    --dl-bg-primary: #ffffff;
+    --dl-bg-secondary: #f8f9fa;
+    --dl-text-primary: #212529;
+    --dl-text-secondary: #6c757d;
+    --dl-border-color: #dee2e6;
+    --dl-shadow: rgba(0, 0, 0, 0.1);
+    
+    /* Button colors */
+    --dl-btn-bg: #ffffff;
+    --dl-btn-border: #dee2e6;
+    --dl-btn-text: #212529;
+    --dl-btn-hover-bg: #f8f9fa;
+    --dl-btn-hover-border: #adb5bd;
+    --dl-btn-shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark theme colors */
+[data-theme="dark"] {
+    --dl-bg-primary: #1a1a1a;
+    --dl-bg-secondary: #2d2d2d;
+    --dl-text-primary: #ffffff;
+    --dl-text-secondary: #adb5bd;
+    --dl-border-color: #495057;
+    --dl-shadow: rgba(0, 0, 0, 0.3);
+    
+    --dl-btn-bg: #2d2d2d;
+    --dl-btn-border: #495057;
+    --dl-btn-text: #ffffff;
+    --dl-btn-hover-bg: #3d3d3d;
+    --dl-btn-hover-border: #6c757d;
+    --dl-btn-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Theme Switcher Button */
+.dl-theme-switcher {
+    position: fixed;
+    z-index: 9999;
+    background: var(--dl-btn-bg);
+    border: 1px solid var(--dl-btn-border);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px var(--dl-btn-shadow);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    padding: 8px 12px;
+    min-width: auto;
+    width: auto;
+}
+
+.dl-theme-switcher:hover {
+    background: var(--dl-btn-hover-bg);
+    border-color: var(--dl-btn-hover-border);
+    transform: scale(1.02);
+}
+
+.dl-theme-switcher:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.dl-theme-switcher:active {
+    transform: scale(0.98);
+    outline: none;
+    box-shadow: none;
+}
+
+/* Button positions */
+.dl-theme-switcher.position-top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.dl-theme-switcher.position-top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.dl-theme-switcher.position-bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.dl-theme-switcher.position-bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+/* Button sizes */
+.dl-theme-switcher.size-small {
+    padding: 6px 10px;
+    font-size: 14px;
+    min-height: 32px;
+}
+
+.dl-theme-switcher.size-medium {
+    padding: 8px 12px;
+    font-size: 16px;
+    min-height: 40px;
+}
+
+.dl-theme-switcher.size-large {
+    padding: 10px 16px;
+    font-size: 18px;
+    min-height: 48px;
+}
+
+/* Button content */
+.dl-theme-switcher .dl-icon {
+    color: var(--dl-btn-text);
+    transition: all 0.3s ease;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.dl-theme-switcher .dl-text {
+    color: var(--dl-btn-text);
+    font-size: 0.9em;
+    font-weight: 600;
+    margin-left: 6px;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Icon animations */
+.dl-theme-switcher .dl-icon {
+    transition: opacity 0.3s ease;
+}
+
+.dl-theme-switcher:hover .dl-icon {
+    opacity: 0.8;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .dl-theme-switcher {
+        /* Slightly smaller on mobile */
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+    
+    .dl-theme-switcher.position-top-left,
+    .dl-theme-switcher.position-top-right {
+        top: 10px;
+    }
+    
+    .dl-theme-switcher.position-bottom-left,
+    .dl-theme-switcher.position-bottom-right {
+        bottom: 10px;
+    }
+    
+    .dl-theme-switcher.position-top-left,
+    .dl-theme-switcher.position-bottom-left {
+        left: 10px;
+    }
+    
+    .dl-theme-switcher.position-top-right,
+    .dl-theme-switcher.position-bottom-right {
+        right: 10px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .dl-theme-switcher {
+        border-width: 2px;
+    }
+    
+    .dl-theme-switcher:focus {
+        outline-width: 3px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .dl-theme-switcher,
+    .dl-theme-switcher .dl-icon,
+    .dl-theme-switcher:hover .dl-icon {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* Print styles - hide button when printing */
+@media print {
+    .dl-theme-switcher {
+        display: none !important;
+    }
+}
+
+/* Global theme application */
+body {
+    background-color: var(--dl-bg-primary);
+    color: var(--dl-text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Apply theme to common elements */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--dl-text-primary);
+}
+
+p, div, span {
+    color: var(--dl-text-primary);
+}
+
+a {
+    color: var(--dl-text-primary);
+}
+
+a:hover {
+    color: var(--dl-text-secondary);
+}
+
+/* Form elements */
+input, textarea, select {
+    background-color: var(--dl-bg-primary);
+    color: var(--dl-text-primary);
+    border-color: var(--dl-border-color);
+}
+
+/* Cards and containers */
+.card, .container, .wrapper {
+    background-color: var(--dl-bg-primary);
+    border-color: var(--dl-border-color);
+}
+
+/* Navigation */
+nav, .navbar {
+    background-color: var(--dl-bg-secondary);
+    border-color: var(--dl-border-color);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dl-bg-secondary);
+    color: var(--dl-text-secondary);
+    border-color: var(--dl-border-color);
+}

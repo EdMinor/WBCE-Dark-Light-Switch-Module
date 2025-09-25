@@ -1,0 +1,44 @@
+# WBCE Dark/Light Switch Module - .gitignore
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log
+
+# Backup files
+*.bak
+*.backup
+
+# Test files (if any)
+test_*.php
+debug_*.php
+*_test.php
+
+# Documentation drafts
+draft_*
+temp_*
+
+# ZIP files (except releases)
+*.zip
+!releases/
+
+# Node modules (if using build tools)
+node_modules/
+
+# Build artifacts
+dist/
+build/
